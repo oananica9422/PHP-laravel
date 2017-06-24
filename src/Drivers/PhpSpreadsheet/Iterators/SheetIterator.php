@@ -6,7 +6,7 @@ use Iterator;
 use Maatwebsite\Excel\Drivers\PhpSpreadsheet\Sheet;
 use PhpOffice\PhpSpreadsheet\Worksheet\Iterator as WorksheetIterator;
 
-class SheetIterator implements Iterator
+class SheetIterator extends IteratorAdapter implements Iterator
 {
     /**
      * @var WorksheetIterator
@@ -25,70 +25,31 @@ class SheetIterator implements Iterator
      * Return the current element.
      *
      * @link  http://php.net/manual/en/iterator.current.php
-     *
      * @return mixed Can return any type.
-     *
      * @since 5.0.0
      */
     public function current()
     {
-        return new Sheet(($this->iterator->current()));
+        return new Sheet($this->iterator->current());
     }
 
     /**
-     * Move forward to next element.
-     *
-     * @link  http://php.net/manual/en/iterator.next.php
-     *
-     * @return void Any returned value is ignored.
-     *
-     * @since 5.0.0
+     * @return Sheet
      */
-    public function next()
+    public function first(): Sheet
     {
-        return $this->iterator->next();
+        $this->rewind();
+
+        $this->next();
+
+        return $this->current();
     }
 
     /**
-     * Return the key of the current element.
-     *
-     * @link  http://php.net/manual/en/iterator.key.php
-     *
-     * @return mixed scalar on success, or null on failure.
-     *
-     * @since 5.0.0
+     * @return Iterator
      */
-    public function key()
+    public function getIterator(): Iterator
     {
-        return $this->iterator->key();
-    }
-
-    /**
-     * Checks if current position is valid.
-     *
-     * @link  http://php.net/manual/en/iterator.valid.php
-     *
-     * @return bool The return value will be casted to boolean and then evaluated.
-     *              Returns true on success or false on failure.
-     *
-     * @since 5.0.0
-     */
-    public function valid()
-    {
-        return $this->iterator->valid();
-    }
-
-    /**
-     * Rewind the Iterator to the first element.
-     *
-     * @link  http://php.net/manual/en/iterator.rewind.php
-     *
-     * @return void Any returned value is ignored.
-     *
-     * @since 5.0.0
-     */
-    public function rewind()
-    {
-        return $this->iterator->rewind();
+        return $this->iterator;
     }
 }
