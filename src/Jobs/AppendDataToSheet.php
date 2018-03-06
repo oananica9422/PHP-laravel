@@ -32,17 +32,24 @@ class AppendDataToSheet implements ShouldQueue
     public $sheetIndex;
 
     /**
+     * @var object
+     */
+    public $sheetExport;
+
+    /**
+     * @param object $sheetExport
      * @param string $filePath
      * @param string $writerType
      * @param int    $sheetIndex
      * @param array  $data
      */
-    public function __construct(string $filePath, string $writerType, int $sheetIndex, array $data)
+    public function __construct($sheetExport, string $filePath, string $writerType, int $sheetIndex, array $data)
     {
-        $this->data       = $data;
-        $this->filePath   = $filePath;
-        $this->writerType = $writerType;
-        $this->sheetIndex = $sheetIndex;
+        $this->sheetExport = $sheetExport;
+        $this->data        = $data;
+        $this->filePath    = $filePath;
+        $this->writerType  = $writerType;
+        $this->sheetIndex  = $sheetIndex;
     }
 
     /**
@@ -58,7 +65,7 @@ class AppendDataToSheet implements ShouldQueue
 
         $sheet = $writer->getSheetByIndex($this->sheetIndex);
 
-        $sheet->append($this->data);
+        $sheet->appendRows($this->data, $this->sheetExport);
 
         $writer->write($this->filePath, $this->writerType);
     }
