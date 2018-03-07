@@ -22,27 +22,34 @@ class WithEventsTest extends TestCase
     {
         $event = new ExportWithEvents();
 
-        $event->beforeExport = function ($event) {
+        $eventsTriggered = 0;
+
+        $event->beforeExport = function ($event) use (&$eventsTriggered) {
             $this->assertInstanceOf(BeforeExport::class, $event);
             $this->assertInstanceOf(Writer::class, $event->writer);
+            $eventsTriggered++;
         };
 
-        $event->beforeWriting = function ($event) {
+        $event->beforeWriting = function ($event) use (&$eventsTriggered) {
             $this->assertInstanceOf(BeforeWriting::class, $event);
             $this->assertInstanceOf(Writer::class, $event->writer);
+            $eventsTriggered++;
         };
 
-        $event->beforeSheet = function ($event) {
+        $event->beforeSheet = function ($event) use (&$eventsTriggered) {
             $this->assertInstanceOf(BeforeSheet::class, $event);
             $this->assertInstanceOf(Sheet::class, $event->sheet);
+            $eventsTriggered++;
         };
 
-        $event->afterSheet = function ($event) {
+        $event->afterSheet = function ($event) use (&$eventsTriggered) {
             $this->assertInstanceOf(AfterSheet::class, $event);
             $this->assertInstanceOf(Sheet::class, $event->sheet);
+            $eventsTriggered++;
         };
 
         $this->assertInstanceOf(BinaryFileResponse::class, $event->download('filename.xlsx'));
+        $this->assertEquals(4, $eventsTriggered);
     }
 
     /**
