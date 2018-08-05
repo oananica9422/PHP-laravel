@@ -10,7 +10,7 @@ use Maatwebsite\Excel\Concerns\WithEvents;
 use Maatwebsite\Excel\Concerns\WithMapping;
 use Maatwebsite\Excel\Tests\Data\Stubs\Database\User;
 
-class FromUsersQueryExport implements FromQuery, WithMapping, WithEvents
+class FromUsersQueryExport implements FromQuery, WithEvents
 {
     use Exportable;
 
@@ -20,16 +20,6 @@ class FromUsersQueryExport implements FromQuery, WithMapping, WithEvents
     public function query()
     {
         return User::query();
-    }
-
-    /**
-     * @param User $row
-     *
-     * @return array
-     */
-    public function map($row): array
-    {
-        return $row->toArray();
     }
 
     /**
