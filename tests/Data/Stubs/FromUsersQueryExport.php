@@ -7,11 +7,9 @@ use Maatwebsite\Excel\Concerns\FromQuery;
 use Maatwebsite\Excel\Events\BeforeSheet;
 use Maatwebsite\Excel\Concerns\Exportable;
 use Maatwebsite\Excel\Concerns\WithEvents;
-use Illuminate\Contracts\Support\Arrayable;
-use Maatwebsite\Excel\Concerns\WithMapping;
 use Maatwebsite\Excel\Tests\Data\Stubs\Database\User;
 
-class FromUsersQueryExport implements FromQuery, WithMapping, WithEvents
+class FromUsersQueryExport implements FromQuery, WithEvents
 {
     use Exportable;
 
@@ -21,16 +19,6 @@ class FromUsersQueryExport implements FromQuery, WithMapping, WithEvents
     public function query()
     {
         return User::query();
-    }
-
-    /**
-     * @param mixed $row
-     *
-     * @return array
-     */
-    public function map($row): array
-    {
-        return $row instanceof Arrayable ? $row->toArray() : $row;
     }
 
     /**
