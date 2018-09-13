@@ -2,6 +2,7 @@
 
 namespace Maatwebsite\Excel\Tests\Concerns;
 
+use Illuminate\Support\Facades\DB;
 use Maatwebsite\Excel\Tests\TestCase;
 use Illuminate\Database\Eloquent\Model;
 use Maatwebsite\Excel\Concerns\ToModel;
@@ -25,6 +26,8 @@ class ToModelTest extends TestCase
      */
     public function can_import_each_row_to_model()
     {
+        DB::connection()->enableQueryLog();
+
         $import = new class implements ToModel {
             use Importable;
 
@@ -43,6 +46,9 @@ class ToModelTest extends TestCase
         };
 
         $import->import('import-users.xlsx');
+
+        $this->assertCount(2, DB::getQueryLog());
+        DB::connection()->disableQueryLog();
 
         $this->assertDatabaseHas('users', [
             'name'  => 'Patrick Brouwers',
